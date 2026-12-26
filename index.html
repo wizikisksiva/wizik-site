@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wizik — Работы</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:#0a0a0a;min-height:100vh;color:#e5e5e5;line-height:1.6;
+  display:flex;align-items:center;justify-content:center;overflow-x:hidden;
+  position:relative;
+}
+
+/* СЕТКА */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0;
+  animation:gridBreath 10s ease-in-out infinite;
+}
+@keyframes gridBreath{0%,100%{opacity:.7}50%{opacity:1}}
+
+.container{position:relative;z-index:1;max-width:900px;width:100%;margin:0 auto;padding:40px 20px}
+.card{background:rgba(20,20,20,.96);border:1px solid #2a2a2a;border-radius:20px;padding:50px 40px;text-align:center;min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+
+.panel{position:absolute;inset:50px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.panel.hidden{opacity:0;transform:translateY(20px);pointer-events:none}
+.layer{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1)}
+.layer.hidden{opacity:0;transform:translateY(20px);pointer-events:none;position:absolute}
+
+.hero-top{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:30px}
+.avatar{width:210px;height:210px;border-radius:50%;border:2px solid #e5e5e5;overflow:hidden;box-shadow:0 0 40px rgba(255,255,255,.18);background:#000;flex-shrink:0;cursor:pointer;transition:transform .2s ease}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thoughts{position:absolute;left:calc(50% + 125px);top:-60px;width:260px;padding:14px 20px;background:#1a1a1a;border:1px solid #3a3a3a;border-radius:18px;color:#d4d4d4;font-size:.9em;font-style:italic;line-height:1.5;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:thoughtFloat 4s ease-in-out infinite}
+.thoughts::before,.thoughts::after{content:'';position:absolute;border-radius:50%;background:#1a1a1a;border:1px solid #3a3a3a}
+.thoughts::before{width:14px;height:14px;left:-22px;bottom:18px}
+.thoughts::after{width:8px;height:8px;left:-36px;bottom:6px}
+@keyframes thoughtFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.nick-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+h1{font-size:3em;color:#fff;letter-spacing:-.5px}
+.online-status{display:flex;align-items:center;gap:8px;font-size:.75em;color:#a3a3a3;text-transform:uppercase;letter-spacing:1.5px;font-weight:500;padding:4px 12px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:20px;white-space:nowrap}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8);animation:pulseOnline 1.8s ease-in-out infinite;flex-shrink:0}
+@keyframes pulseOnline{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5),0 0 8px rgba(255,255,255,.8);transform:scale(1)}50%{box-shadow:0 0 0 6px rgba(255,255,255,0),0 0 14px rgba(255,255,255,1);transform:scale(1.15)}}
+.subtitle{font-size:1.35em;color:#c0c0c0;font-weight:600;margin-bottom:18px;text-transform:uppercase;letter-spacing:2.5px}
+.bio{font-size:1.3em;color:#b5b5b5;max-width:650px;margin:0 auto;font-weight:500}
+
+.about-title,.contact-title,.works-title,.order-title{color:#fff;font-size:1.8em;margin-bottom:25px;text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;justify-content:center;gap:14px}
+.about-title::before,.about-title::after,.contact-title::before,.contact-title::after,.works-title::before,.works-title::after,.order-title::before,.order-title::after{content:'';width:6px;height:32px;background:#fff;border-radius:3px;flex-shrink:0}
+
+.about-text{font-size:1.05em;color:#b5b5b5;text-align:left;max-width:700px;margin-bottom:30px;line-height:1.7}
+.about-details,.works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px;width:100%;max-width:700px}
+.detail-item{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:16px;text-align:center;transition:border-color .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1),background .4s cubic-bezier(.16,1,.3,1)}
+.detail-item:hover{border-color:#e5e5e5;transform:translateY(-4px);background:#1f1f1f}
+.detail-item .label{font-size:.75em;color:#888;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+.detail-item .value{font-size:1em;color:#e5e5e5;font-weight:500}
+
+.work-card{cursor:pointer}
+.work-card .value{display:flex;align-items:center;justify-content:center;gap:6px}
+.works-intro{font-size:1.05em;color:#b5b5b5;margin-bottom:5px;text-align:center;font-style:italic}
+
+.works-scroll,.order-scroll{width:100%;overflow-y:auto;padding-right:10px;display:flex;flex-direction:column;align-items:center;scrollbar-width:thin;scrollbar-color:#e5e5e5 #1a1a1a}
+.works-scroll{max-height:50vh}
+.order-scroll{max-height:55vh}
+.works-scroll::-webkit-scrollbar,.order-scroll::-webkit-scrollbar,.article-body::-webkit-scrollbar{width:6px}
+.works-scroll::-webkit-scrollbar-track,.order-scroll::-webkit-scrollbar-track,.article-body::-webkit-scrollbar-track{background:#1a1a1a;border-radius:3px}
+.works-scroll::-webkit-scrollbar-thumb,.order-scroll::-webkit-scrollbar-thumb,.article-body::-webkit-scrollbar-thumb{background:#e5e5e5;border-radius:3px}
+
+.works-stats{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:6px 18px;margin-bottom:6px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:20px;font-size:.78em;color:#a3a3a3;text-transform:uppercase;letter-spacing:1.5px;font-weight:500}
+.works-stats b{color:#fff;font-weight:700}
+.works-stats .sep{color:#444}
+
+.works-search{width:100%;max-width:450px;margin:10px 0 5px;position:relative}
+.works-search input{width:100%;padding:12px 18px 12px 42px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;color:#e5e5e5;font-size:.9em;outline:none;transition:border-color .3s,box-shadow .3s;font-family:inherit}
+.works-search input::placeholder{color:#666}
+.works-search input:focus{border-color:#e5e5e5;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.works-search .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#666;pointer-events:none}
+
+.contact-text{font-size:1.1em;color:#b5b5b5;margin-bottom:30px;max-width:600px;text-align:center}
+.socials{display:flex;flex-direction:column;gap:15px;width:100%;max-width:450px}
+.social-card{display:flex;align-items:center;gap:16px;padding:16px 20px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:14px;text-decoration:none;color:#e5e5e5;cursor:pointer;transition:border-color .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1),background .4s cubic-bezier(.16,1,.3,1)}
+.social-card:hover{border-color:#e5e5e5;transform:translateY(-4px);background:#202020}
+.social-avatar{width:48px;height:48px;border-radius:50%;border:1px solid #e5e5e5;background:#0a0a0a;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .4s cubic-bezier(.16,1,.3,1),background .4s cubic-bezier(.16,1,.3,1)}
+.social-card:hover .social-avatar{transform:scale(1.1);background:#e5e5e5}
+.social-avatar svg{width:24px;height:24px;fill:#e5e5e5;transition:fill .4s cubic-bezier(.16,1,.3,1)}
+.social-card:hover .social-avatar svg{fill:#0a0a0a}
+.social-info{text-align:left;flex:1}
+.social-name{font-size:.75em;color:#888;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:2px}
+.social-nick{font-size:1.1em;color:#fff;font-weight:600;word-break:break-word}
+
+.order-intro{font-size:1.15em;color:#b5b5b5;max-width:600px;text-align:center;margin-bottom:30px;line-height:1.7}
+.btn-light,.order-submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#e5e5e5;color:#0a0a0a;border:1px solid #e5e5e5;font-weight:700;text-transform:uppercase;cursor:pointer;transition:all .45s cubic-bezier(.16,1,.3,1);font-family:inherit}
+.btn-light{padding:14px 32px;border-radius:14px;font-size:1em;letter-spacing:1.5px}
+.order-submit-btn{padding:14px 24px;margin-top:6px;border-radius:12px;font-size:.85em;letter-spacing:1.2px;text-align:center;line-height:1.4}
+.btn-light:hover,.order-submit-btn:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(255,255,255,.2)}
+.order-form{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.78em;color:#888;text-transform:uppercase;letter-spacing:1.5px;font-weight:500;padding-left:4px}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;color:#e5e5e5;font-size:.95em;font-family:inherit;outline:none;transition:border-color .3s,box-shadow .3s;resize:vertical}
+.form-group textarea{min-height:80px}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#555}
+.form-group input:focus,.form-group textarea:focus{border-color:#e5e5e5;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.back-btn,.form-back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;color:#e5e5e5;text-decoration:none;font-size:.75em;font-weight:500;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.back-btn:hover,.form-back-btn:hover{background:#e5e5e5;color:#0a0a0a;border-color:#e5e5e5;transform:translateX(-4px)}
+.form-back-btn{align-self:flex-start;margin-bottom:10px;font-family:inherit}
+
+.article{width:100%;max-width:760px;text-align:left;display:flex;flex-direction:column;max-height:55vh}
+.article-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:15px;flex-wrap:wrap;flex-shrink:0}
+.article-title{margin:0;font-size:1.3em;cursor:pointer;transition:opacity .3s;padding:4px 8px;border-radius:8px;margin-left:-8px}
+.article-title:hover{opacity:.8}
+.article-body{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start;position:relative;overflow-y:auto;padding-right:10px;flex:1;min-height:0}
+.article-text{font-size:.85em;color:#b5b5b5;line-height:1.6}
+.article-text h4{color:#fff;font-size:.95em;margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px}
+.article-text p{margin-bottom:10px}
+.article-text ul{margin:0 0 10px 16px}
+.article-text li{margin-bottom:4px}
+.article-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #2a2a2a;flex-shrink:0}
+.article-nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;color:#e5e5e5;font-size:.78em;font-weight:500;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);font-family:inherit;white-space:nowrap}
+.article-nav button:hover{background:#e5e5e5;color:#0a0a0a;border-color:#e5e5e5;transform:translateY(-3px);box-shadow:0 8px 20px rgba(255,255,255,.15)}
+
+.article-image{border:1px solid #2a2a2a;border-radius:14px;overflow:hidden;background:#0d0d0d;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:grab;user-select:none;touch-action:none;position:relative;transition:border-color .4s cubic-bezier(.16,1,.3,1),box-shadow .4s cubic-bezier(.16,1,.3,1);z-index:5;align-self:start}
+.article-image.dragging{cursor:grabbing;border-color:#e5e5e5;box-shadow:0 20px 50px rgba(0,0,0,.6);z-index:50}
+.article-image img{width:100%;display:block;pointer-events:none}
+.image-caption{padding:10px 14px;font-size:.78em;color:#888;text-transform:uppercase;letter-spacing:1px;text-align:center;border-top:1px solid #2a2a2a;background:#0d0d0d}
+
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);z-index:100000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s cubic-bezier(.16,1,.3,1);cursor:zoom-out;padding:30px}
+.lightbox.show{opacity:1;pointer-events:auto}
+.lightbox img{max-width:95vw;max-height:90vh;border-radius:14px;border:1px solid #2a2a2a;box-shadow:0 30px 80px rgba(0,0,0,.8);transform:scale(.9);transition:transform .35s cubic-bezier(.16,1,.3,1);object-fit:contain}
+.lightbox.show img{transform:scale(1)}
+.lightbox-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(20,20,20,.9);border:1px solid #2a2a2a;color:#e5e5e5;font-size:1.4em;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.lightbox-close:hover{background:#e5e5e5;color:#0a0a0a;transform:rotate(90deg)}
+
+.scroll-top-btn{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:rgba(20,20,20,.9);backdrop-filter:blur(10px);border:1px solid #2a2a2a;color:#e5e5e5;display:flex;align-items:center;justify-content:center;font-size:1.2em;cursor:pointer;z-index:200;opacity:0;pointer-events:none;transform:translateY(15px);transition:all .4s cubic-bezier(.16,1,.3,1)}
+.scroll-top-btn.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.scroll-top-btn:hover{background:#e5e5e5;color:#0a0a0a;border-color:#e5e5e5;transform:translateY(-4px);box-shadow:0 10px 25px rgba(255,255,255,.2)}
+
+.toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(40px);padding:14px 28px;background:#fff;color:#0a0a0a;border-radius:12px;font-size:1em;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 10px 40px rgba(255,255,255,.3);opacity:0;pointer-events:none;z-index:9999;transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* === RAMPAGE === */
+.rampage-overlay{
+  position:fixed;inset:0;pointer-events:none;z-index:99998;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .3s ease;
+}
+.rampage-overlay.show{opacity:1}
+.rampage-overlay::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center, rgba(255,0,0,.2) 0%, rgba(255,0,0,.07) 40%, transparent 70%);
+  animation:rampageGlow 1.4s ease-in-out infinite;
+}
+@keyframes rampageGlow{0%,100%{opacity:.6}50%{opacity:1}}
+.rampage-text{
+  font-size:clamp(3em,12vw,8em);font-weight:900;letter-spacing:.08em;color:#ff1a1a;
+  text-shadow:0 0 20px rgba(255,0,0,.9),0 0 60px rgba(255,0,0,.7),0 0 120px rgba(255,0,0,.5);
+  animation:rampageShake .25s infinite, rampagePulse 1.2s ease-in-out infinite;
+  font-family:'Segoe UI',Impact,Arial,sans-serif;text-transform:uppercase;
+  position:relative;z-index:2;user-select:none;
+}
+@keyframes rampageShake{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  25%{transform:translate(-2px,1px) rotate(-.5deg)}
+  50%{transform:translate(2px,-1px) rotate(.5deg)}
+  75%{transform:translate(-1px,-1px) rotate(-.3deg)}
+}
+@keyframes rampagePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+
+.menu{position:fixed;top:20px;right:20px;display:flex;gap:8px;z-index:100;max-width:calc(100vw - 40px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.menu a,.home-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;background:rgba(20,20,20,.85);backdrop-filter:blur(10px);border:1px solid #2a2a2a;border-radius:10px;color:#e5e5e5;text-decoration:none;font-size:.75em;font-weight:500;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;cursor:pointer;transition:all .45s cubic-bezier(.16,1,.3,1)}
+.menu a::before{content:'';width:5px;height:5px;border-radius:50%;background:#666;transition:background .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.menu a:hover{background:#e5e5e5;color:#0a0a0a;border-color:#e5e5e5;transform:translateY(-3px);box-shadow:0 8px 20px rgba(255,255,255,.15)}
+.menu a:hover::before{background:#0a0a0a;transform:scale(1.3)}
+.home-btn{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:101;opacity:0;pointer-events:none}
+.home-btn.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.home-btn:hover{background:#e5e5e5;color:#0a0a0a;border-color:#e5e5e5}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:700px){
+.menu{top:10px;left:50%;right:auto;transform:translateX(-50%);flex-wrap:wrap;justify-content:center;gap:6px;width:auto;max-width:calc(100vw - 20px)}
+.menu a{padding:7px 10px;font-size:.65em;letter-spacing:.5px}
+.home-btn{top:60px;padding:7px 12px;font-size:.65em}
+.scroll-top-btn{width:42px;height:42px;bottom:20px;right:20px;font-size:1.05em}
+}
+@media(max-width:600px){
+.card{padding:30px 20px;min-height:80vh}.panel{inset:30px 20px}
+.nick-row{flex-direction:column;gap:8px}h1{font-size:2.3em}.subtitle{font-size:1.05em}.bio{font-size:1em}
+.avatar{width:150px;height:150px}.about-title,.contact-title,.works-title,.order-title{font-size:1.4em}
+.thoughts{left:calc(50% + 80px);top:-55px;width:170px;font-size:.7em;padding:10px 12px}
+.article-body{grid-template-columns:1fr}.article-header{flex-direction:column;align-items:flex-start}
+.works-stats{flex-wrap:wrap;gap:10px;font-size:.7em;padding:6px 14px}
+.article-nav{flex-direction:column}.article-nav button{width:100%}
+.order-intro{font-size:1em}.btn-light{width:100%;padding:12px 20px}
+.works-scroll{max-height:55vh}.order-scroll{max-height:60vh}
+}
+</style>
+</head>
+<body>
+<div class="rampage-overlay" id="rampageOverlay">
+  <div class="rampage-text">RAMPAGE</div>
+</div>
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" id="lightboxClose">✕</button>
+<img src="" alt="" id="lightboxImg">
+</div>
+
+<div class="container"><div class="card">
+
+<!-- ГЛАВНЫЙ -->
+<div class="panel" id="home">
+<div class="hero-top">
+<div class="avatar" id="avatarTrigger"><img src="https://s10.iimage.su/s/26/gt64YN5xrRdHYczdCZGtAL9C3Hf3tZKDLa2b9ezcW.jpg" alt="Wizik"></div>
+<div class="thoughts">«Пока в моей груди живёт сердце, оно будет принадлежать только ей»</div>
+</div>
+<div class="nick-row">
+<h1>Wizik</h1>
+<div class="online-status"><span class="online-dot"></span><span id="liveStatus">в сети</span></div>
+</div>
+<p class="subtitle">вайбкодер миллионер плейбой</p>
+<p class="bio">дотер неудачник пишущий код 24/7</p>
+</div>
+
+<!-- ОБО МНЕ -->
+<div class="panel hidden" id="about">
+<h2 class="about-title">Обо мне</h2>
+<p class="about-text">пишу работы лично через Visual Code Studio работы делаю лично пишу скрипты являюсь разработчиком читов на Dota 2 и другие игры пишу сам делаю ботов в телеграме. Код для меня — второй язык, ночной вайб и бесконечный рефакторинг. Всегда открыт к новым идеям и смелым проектам.</p>
+<div class="about-details">
+<div class="detail-item"><div class="label">Имя</div><div class="value">Wizik</div></div>
+<div class="detail-item"><div class="label">Возраст</div><div class="value">19</div></div>
+<div class="detail-item"><div class="label">Город</div><div class="value">Токио</div></div>
+<div class="detail-item"><div class="label">Мейн в Dota</div><div class="value">Techies</div></div>
+<div class="detail-item"><div class="label">Время в Токио</div><div class="value" id="tokyoClock">--:--:--</div></div>
+</div>
+</div>
+
+<!-- РАБОТЫ -->
+<div class="panel hidden" id="works">
+<h2 class="works-title">Работы</h2>
+<div class="layer" id="worksList">
+<div class="works-scroll">
+<div class="works-stats">
+<span><b id="statScripts">0</b> скриптов</span><span class="sep">·</span>
+<span><b id="statCheats">0</b> читов</span><span class="sep">·</span>
+<span><b id="statExploits">0</b> эксплойтов</span>
+</div>
+<p class="works-intro">мои небольшие работы в доте...</p>
+<div class="works-search"><span class="search-icon">🔍</span><input type="text" id="workSearch" placeholder="найти работу..."></div>
+<div class="works-grid" id="worksGrid"></div>
+</div>
+</div>
+<div class="layer hidden" id="articleView"></div>
+</div>
+
+<!-- СВЯЗЬ -->
+<div class="panel hidden" id="contact">
+<h2 class="contact-title">Связь со мной</h2>
+<p class="contact-text">вы всегда можете связаться со мной через любые соц сети</p>
+<div class="socials">
+<a href="https://t.me/increm4te" target="_blank" class="social-card" data-copy="@increm4te" data-open="https://t.me/increm4te">
+<div class="social-avatar"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+<div class="social-info"><div class="social-name">Telegram</div><div class="social-nick">@increm4te</div></div>
+</a>
+<a href="#" class="social-card" data-copy="wizik0680_90804">
+<div class="social-avatar"><svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.33c-1.182 0-2.156-.966-2.156-2.156s.955-2.157 2.157-2.157c1.21 0 2.175.966 2.156 2.157 0 1.19-.956 2.156-2.156 2.156zm7.974 0c-1.182 0-2.156-.966-2.156-2.156s.955-2.157 2.156-2.157c1.21 0 2.175.966 2.156 2.157 0 1.19-.946 2.156-2.156 2.156z"/></svg></div>
+<div class="social-info"><div class="social-name">Discord</div><div class="social-nick">wizik0680_90804</div></div>
+</a>
+<a href="mailto:wizzersoft89@gmail.com" class="social-card" data-copy="wizzersoft89@gmail.com" data-mail="wizzersoft89@gmail.com">
+<div class="social-avatar"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+<div class="social-info"><div class="social-name">Email</div><div class="social-nick">wizzersoft89@gmail.com</div></div>
+</a>
+</div>
+</div>
+
+<!-- ЗАКАЗАТЬ -->
+<div class="panel hidden" id="order">
+<h2 class="order-title">Заказать</h2>
+<div class="order-scroll" id="orderScroll">
+<div class="layer" id="orderIntro">
+<p class="order-intro">заказать работу можно в любой личке любой соц сети просто заполните форму</p>
+<button class="btn-light" id="orderFillBtn">Заполнить</button>
+</div>
+<div class="layer hidden" id="orderFormLayer">
+<form class="order-form" id="orderForm">
+<button type="button" class="form-back-btn" id="orderBackBtn">← Назад</button>
+<div class="form-group"><label>Игра</label><input type="text" id="orderGame" placeholder="Dota 2, CS2..." required></div>
+<div class="form-group"><label>Что надо</label><textarea id="orderWhat" placeholder="Опиши, что нужно сделать..." required></textarea></div>
+<div class="form-group"><label>Какое время</label><input type="text" id="orderTime" placeholder="Сроки"></div>
+<div class="form-group"><label>Бюджет</label><input type="text" id="orderBudget" placeholder="Сколько готов заплатить"></div>
+<div class="form-group"><label>Ваш ник / контакт</label><input type="text" id="orderContact" placeholder="@твой_ник"></div>
+<button type="submit" class="order-submit-btn">лучше отпишите мне в личку для быстрого ответа</button>
+</form>
+</div>
+</div>
+</div>
+
+</div></div>
+
+<nav class="menu" id="menu">
+<a href="#" data-panel="about">Обо мне</a>
+<a href="#" data-panel="works">Работы</a>
+<a href="#" data-panel="contact">Связь со мной</a>
+<a href="#" data-panel="order">Заказать</a>
+</nav>
+<a href="#" class="home-btn" id="homeBtn">Главное меню</a>
+<button class="scroll-top-btn" id="scrollTopBtn" title="Наверх">↑</button>
+<div class="toast" id="toast">Скопировано</div>
+<textarea id="copyField" style="position:fixed;left:-9999px;top:-9999px"></textarea>
+
+<script>
+/* === ДАННЫЕ РАБОТ === */
+const WORKS = [
+{key:'dupe-gold',label:'Dota 2 / Чит',val:'💰 Дюп голды',tags:'чит эксплойт',
+ text:`дюп голды на любом герое со старта в 7054 откатили фикс прошлого эксплоит`,
+ img:'https://s10.iimage.su/s/26/gVc41Cix7qiXQ1FBKXk1zltCNfpWaICiQksygBKEU.png'},
+{key:'dupe-dust',label:'Dota 2 / Скрипт',val:'🌀 Удвоение дастов',tags:'скрипт эксплойт',
+ text:`<p><strong>Vengeful Respawn Stack</strong> — дублирование стака Dust на респавне Vengeful Spirit.</p>
+<p>Скрипт для Dota 2: автоматизирует эксплойт с Aghanim's Scepter и Vengeance Aura у Vengeful Spirit. Пока герой мёртв, одиночный Dust переносится из стэша левее стака; после респавна сервер записывает заряды копии предмета, и стек удваивается каждую смерть (10+1 → 20 → 40 → 80...). Dust выбран из-за отсутствия лимита стака и продажи по 40 золота за штуку.</p>
+<h4>Функции</h4><ul>
+<li>Автопокупка стартового стака Dust в магазине (Seed stack 1–100, default 10, покупка батчами по 5)</li>
+<li>Автопокупка одиночного Dust в стэш вне радиуса магазина</li>
+<li>Автоперенос одиночного Dust из стэша левее стака, пока герой мёртв, и слияние стаков после респавна (с паузой 0.4 с под серверную запись зарядов)</li>
+<li>Автопродажа стака при достижении порога (Sell at stack 20–1000) с защитой от продажи в убыток</li>
+<li>Проверка Scepter/Blessing, Vengeance Aura и Aegis; статусы, статистика и отладочный лог</li>
+<li>EN/RU, безопасный sequence-слой (не ломает ручные приказы и другие скрипты)</li></ul>
+<h4>Установка и использование</h4><ul>
+<li>Положить vengeful_respawn_stack.lua в %APPDATA%\\VUTAsqYV\\scripts.</li>
+<li>В игре: Scripts → Scripts → Vengeful Respawn Stack.</li>
+<li>Герой — Vengeful Spirit; нужны Aghanim's Scepter (или Blessing), вкачанная Vengeance Aura (≥1 ур.), без Aegis. Автодоставку в клиенте выключить.</li>
+<li>Встать у магазина, включить Enable (при желании шестерёнка → Debug log) — скрипт купит стартовый стек и попросит выйти из радиуса магазина за одиночным Dust.</li>
+<li>Отойти от магазина, дождаться одиночного Dust в стэше и умереть обычной смертью (не -suicide). Иллюзию от Scepter держать живой до респавна — можно увести на F1 в фонтан.</li>
+<li>После натурального респавна скрипт сам сольёт стаки и покажет Stack doubled. Для продажи включить Auto sell и подойти к магазину.</li></ul>`,
+ img:'https://s10.iimage.su/s/26/gHdwE0pxTdJm6ySaQEhEZYr8AKGvUnBwilpzgvBab.png'},
+{key:'leshrac',label:'Dota 2 / Ульта',val:'⚡ Лешрак',tags:'скрипт',
+ text:`<p>Leshrac: накрутка урона, до 256 тиков ульты за одно нажатие (примерно 20.000 урона)</p>`,
+ img:'https://s10.iimage.su/s/26/gIm9wqdxlUWyqEZUzzlAeEtshTuw2Pss8fR23LsWR.png'},
+{key:'crash',label:'Dota 2 / Сервер',val:'💥 Краш сервера',tags:'эксплойт',
+ text:`<p>Крашит полностью сервак, НЕ ЛОКАЛЬНО, для всех</p><p>Катку нигде не будет отображать, она только вальвам отображается</p>`,
+ img:'https://s10.iimage.su/s/26/ghMj154xt43sbvA2M9ZFzSwj13e6szJufAS5jha50.png'},
+{key:'cancel-match',label:'Dota 2 / Матч',val:'🚫 Отмена матча',tags:'эксплойт',
+ text:`<p>Начинаем наш парад скриптов. Есть вероятность дропа дюпа на всех героях. Пока вам тизер: Краш до начала игры, если вам не понравился вражеский пик - включаем и игра выключается</p>
+<p><strong>ВНИМАНИЕ РАБОТАЕТ ТОЛЬКО ДО НАЧАЛА ИГРЫ ВО ВРЕМЯ ФАЗЫ СТРАТЕГИИ И ПОСЛЕ ТОГО КАК ВЫ ПИКНУЛИ ГЕРОЯ И У ВАС ПОЯВИЛСЯ МАГАЗИН</strong></p>
+<p>За это вы 100% получите бан, инди компания вульва не любит такое</p>`,
+ img:'https://s10.iimage.su/s/26/gt64YN5xrRdHYczdCZGtAL9C3Hf3tZKDLa2b9ezcW.jpg',caption:'нету блин картинки'},
+{key:'arc-warden',label:'Dota 2 / Скрипт',val:'🌀 Better Arc Warden',tags:'скрипт',
+ text:`<p>Сразу честно это нейрослоп под патч. В лобби все гонял, но в реальных катках 100% вылезут баги и затупы - выкатываю как открытый тест, чтобы по вашему фидбеку и клипам допилить его до уровня Better Invoker. За него вы точно будете получать баны, это нихуя не легит скрипт и нихуя не легит персонаж.</p><ul>
+<li><strong>Боевой модуль (Мейн + Клон):</strong> синхронное комбо, Захват цели, 5 режимов таргета, умный Spark Wraith (коридорный шаг + пропуск в лейт-АА с исключениями под Гост/Эул/добивание), 6 режимов Bloodthorn под Hex, Blade Mail (Полный стоп / Умный), авто-сбитие Линки и все 19 активных нейтралок 7.42.</li>
+<li><strong>Гибридный Автофарм и Сплитпуш:</strong> пачки + лес по TTL и разведка тумана, умный ТП (не ворует чужие лайны вначале и не летит назад), осада вышек в куполе (клон и манта не выходят из поля), деагро без случайного деная, бег параллельно крипам, спарк во вражеский ТП и полоса маршрутов [АВТО/ТОП/МИД/БОТ/ЛЕС] в HUD.</li>
+<li><strong>Защита и Руны:</strong> Телохранитель (блок Hook, Roll, Arrow, Hookshot, Sharpshooter), умный двойной купол (Omnislash/Duel/милишники), Авто-Сейв, Прощальный дар, отскок Пикой/Форсом, Авто-Мидас и авто-притяжка рун с кликабельными точками.</li>
+<li><strong>HUD и Автообновление:</strong> пресеты Standard/Legit/Rage, живая тема, бейджи ВКЛ/ВЫКЛ на 6 слотах, Панель биндов, HUD клона, коды конфигов и автообновление через 4 зеркала.</li></ul>
+<p>Меню: Heroes -&gt; Arc Pro (встроенный скрипт Arc Warden обязательно отключите).<br>Баги, клипы и идеи - в тему (прикладывайте arc_pro_debug.log или debug.log сразу после выхода).</p>`,
+ img:'https://s10.iimage.su/s/26/gHVEomjxghguAbD4XfBHJRfv4alrAskJAaXwBaXyG.png'},
+{key:'godmode',label:'Dota 2 / Чит',val:'🛡️ God Mode + infinity arc clone',tags:'чит',
+ text:`<p>год мод,</p><p>купите аганим на венге и умрите</p><p>нажмите кнопку</p><p>у вас бессмертная копия которую не видят враги и не могут аттаковать</p><p>вторая вкладка для арка</p><p>если у вас енсть байбек то вы можете навсегда вернуть копию клона в игру (до смерти)</p><p>третья вкладка можно вернуть любые иллюзии следующие 2 секунды после их смерти (например от аганима грим строука)</p><p>так же есть другие функции, посмотрите в самом скрипте</p>`,
+ img:'https://s10.iimage.su/s/26/gXHW8mQxwuIAIE5EgiWFbwyzPwU9coVCWurHr8TC4.png'},
+{key:'invuln',label:'Dota 2 / Чит',val:'🐓 Неуязвимость',tags:'чит',
+ text:`<p>неуязвимость на герое Kez, нужен 6 уровень и живой курьер</p>`,
+ img:'https://s10.iimage.su/s/26/gn5hR5tx9LSPQqtN4LfFwevbROZ9l1WtWbCWsdFa9.png'},
+{key:'naga-farm',label:'Dota 2 / Скрипт',val:'🐟 Naga Farm',tags:'скрипт',
+ text:`<p><strong>RU* Что делает</strong></p><ul>
+<li>каждая иллюзия идёт на ближайший отмеченный кемп, все иллюзии на кемпе бьют одного крипа</li>
+<li>зачищенный кемп ждёт респавна, иллюзия идёт на следующий</li>
+<li>когда свободных кемпов нет, иллюзии ждут рядом и не блочат спавн</li>
+<li>кемпы с видимым врагом рядом пропускаются</li>
+<li>твой приказ иллюзии ставит её фарм на паузу</li></ul>
+<h4>Карта скрипта</h4><ul>
+<li>клик по кемпу: поставить или снять метку (метки сохраняются между играми)</li>
+<li>в заголовке: переключатель фарма, счётчик иллюзий, кнопка «снять все метки»</li>
+<li>клик по «Фарм» сворачивает карту, за заголовок её можно перетащить</li>
+<li>отмечен фармится ждёт респавна рядом враг</li>
+<li>отмеченные кемпы дублируются на миникарте игры</li></ul>
+<p><strong>Настройки › Heroes › Naga Siren</strong></p><ul>
+<li>Фарм иллюзиями: вкл/выкл, в шестерёнке лимит приказов и отладка</li>
+<li>Клавиша фарма: вкл/выкл фарм с клавиатуры</li>
+<li>Карта скрипта: размер, размытие, метки на миникарте</li>
+<li>Пауза после моего приказа: сколько иллюзия не фармит после твоего приказа</li>
+<li>Иллюзий на кемп: сколько иллюзий идёт на один кемп</li>
+<li>Дальность: дальше этого кемпы не берутся</li>
+<li>Избегать врагов**: радиус в шестерёнке</li></ul>`,
+ img:'https://s10.iimage.su/s/26/gPazJu4xV9ELm77oly3pZFwQbUOpl6FwVRmq2B06p.png'},
+{key:'ghost',label:'Dota 2 / Скрипт',val:'👻 Ghost',tags:'скрипт',
+ text:`<p>Ghost: драфт, сборка и автозакупка для Umbrella. Ghost ведёт тебя от выбора героя до последнего слота в инвентаре. Он читает драфт прямо из игры, подсказывает пик под врагов и союзников, а в матче показывает, что покупать дальше, и может покупать сам.</p>
+<h4>Драфт</h4><ul>
+<li>Подсказки пика: контрпики к драфту врага и синергия с союзниками, по 200 000 рейтинговых матчей.</li>
+<li>Учёт позиций 1–5: список для твоей роли, роли союзников и врагов определяются сами.</li>
+<li>Шанс на победу по драфту, обновляется после каждого пика.</li>
+<li>Драфт читается из игры сам: пики, баны, позиции союзников, их предварительный выбор.</li>
+<li>Режим определяется сам: All Pick, Турбо, Single Draft и другие идут как свободный выбор, Captains Mode по очереди ходов.</li>
+<li>Сетка всех героев с поиском, список банов.</li>
+<li>Кнопка «Предложить топ-2»: отправляет союзникам предложение героя через игру, без чата.</li>
+<li>Таблица «кто кого» в конце драфта: сколько каждый твой герой даёт против каждого врага.</li></ul>
+<h4>Сборка</h4><ul>
+<li>Сборка для любого героя и позиции: стартовые предметы, порядок покупок с таймингами, поздние слоты, нейтралки.</li>
+<li>Подстраивается под драфт: учитывает весь состав обеих команд и меняет предметы, которые плохо работают против этих врагов.</li>
+<li>Подстраивается под предметы врагов по ходу игры: у врагов Daedalus, будет Ghost Scepter; много магии, будет Pipe или BKB; срочные контрпредметы поднимаются вверх.</li>
+<li>Учитывает ход игры: впереди или позади, кто у врагов самый опасный.</li>
+<li>Если ты купил что-то не по плану или не по порядку, сборка перестраивается от того, что у тебя есть.</li>
+<li>Навыки и таланты прокачиваются под матч, а не по шаблону: модель по 32 000 про-матчей учитывает врагов, линию и ход игры.</li>
+<li>Плохой предмет можно пометить одним кликом, и Ghost больше не предложит его.</li></ul>
+<h4>В матче</h4><ul>
+<li>Панель сборки на экране: следующий предмет, сколько собрано, к какой минуте его берут, что дальше.</li>
+<li>Три вида панели: компактный, карточка и лента.</li>
+<li>Предупреждения: какой предмет опаздывает, что нужно против предметов врагов.</li>
+<li>Подсказки, что продать или убрать в рюкзак, когда кончаются слоты.</li></ul>
+<h4>Автоматизация</h4><ul>
+<li>Автозакупка: покупает следующий предмет по частям, как только хватает золота.</li>
+<li>Курьер сам летит в секретную лавку, учитываются запас лавки и место в тайнике.</li>
+<li>Держит золото на выкуп, покупает телепорт.</li>
+<li>Продаёт или убирает в рюкзак старые предметы, когда нужно место, достаёт нужный предмет из рюкзака, разбирает предметы на части, если это выгоднее.</li>
+<li>Прокачка навыков и талантов по желанию.</li></ul>
+<h4>Прочее</h4><ul>
+<li>Турбо: тайминги пересчитываются под ускоренную игру.</li>
+<li>Работает без интернета на сохранённых данных, если OpenDota или GitHub недоступны.</li>
+<li>Обновляется сам между матчами, в игре ничего не перезагружает.</li>
+<li>Русский и английский.</li>
+<li>Почти не нагружает игру: в матче обычно доли миллисекунды на кадр.</li></ul>
+<h4>Установка</h4><ul>
+<li>Положи draft_helper.lua в папку scripts Umbrella.</li>
+<li>Включи Ghost в меню Scripts, назначь клавишу окна.</li>
+<li>Окно откроется само на стадии выбора героев, панель сборки появится в матче.</li></ul>`,
+ img:'https://s10.iimage.su/s/26/gpFwAzDxUQBOir3HlrapOonsUKlLAh3ATJzJbnJDm.png'},
+{key:'copier',label:'Dota 2 / Скрипт',val:'📋 Копирка',tags:'скрипт',
+ text:`<p>Позволяет вам копировать профиль/мини-профиль любого игрока по Account ID, SteamID64, SteamID2/3, ссылка Steam или Dotabuff/OpenDota/Stratz</p><p>Если у вас нету каких то предметов из выбранного профиля меняет их на безскиновые версии/не ставит.</p><p>После успешного копирования необходимо перезайти в доту если вы хотите увидеть результат.</p><p>Находится в Ченджер &gt; Основное &gt; Копирование профиля</p>`,
+ img:'https://s10.iimage.su/s/26/g52GEycx6y0l40jzIdH13d2OncrZn0iTJj2jFlgo5.png'},
+{key:'dota-1x6',label:'Dota 1x6 / Скрипт',val:'🎮 Dota 1x6',tags:'скрипт',
+ text:`<p>Lua-скрипт для Umbrella в кастомке Dota 1x6. Управляет клоном Arc Warden во время комбо и фарма нейтральных лагерей.</p>
+<h4>Основные функции</h4><ul>
+<li><strong>Автокомбо клона.</strong> Фиксирует врага под курсором и показывает линию от клона к цели. Можно выбрать, какие способности и предметы использовать, и включить вызов клона по бинду комбо.</li>
+<li>Настройки легендарных талантов.</li>
+<li><strong>Автофарм клона.</strong> Зачищает выбранные типы нейтральных лагерей, применяет включённые способности и показывает текущий статус в отдельном окне.</li></ul>
+<h4>Установка и управление</h4><ul>
+<li>Скачайте arc_warden_1x6.lua, поместите его в папку scripts Umbrella и перезагрузите Lua-скрипты.</li>
+<li>Откройте General → Arc Warden 1x6 и включите скрипт в разделе Управление.</li>
+<li>Все бинды можно переназначить. Ручная команда клону отменяет активное комбо или фарм.</li></ul>`,
+ img:'https://s10.iimage.su/s/26/gazFOQ7xIpAVFX03IB9MJkun5S9nS7JQS4R9KWhSM.png'},
+{key:'del-items',label:'Dota 2 / Скрипт',val:'🗑️ Удаление предметов',tags:'скрипт эксплойт',
+ text:`<p>Скрипт позволяющий удалять шмотки героев в балагане безумия,</p><p>update, теперь есть настройка на удаление предметов боссов, рошана, и другое да</p><p>‼️ ЗА ИСПОЛЬЗОВАНИЕ СКРИПТА ВАС ЗАБАНЯТ ПРИМЕРНО С ШАНСОМ 100%‼️</p><p>написан дипсисиком</p><p>закидываете в папку скриптс и играете</p>`,
+ img:'https://s10.iimage.su/s/26/gC0D9SjxXH6u6FZTgb8zMsQLaikh6trOPPkUwJTwp.png'},
+{key:'armlet',label:'Dota 2 / Скрипт',val:'💪 Абуз армлета',tags:'скрипт',
+ text:`<p>Сразу по-честному: это нейрослопчик. Не новый абуз армлета с нуля, а умный автопорог (дополнение) к встроенному Armlet Abuse в Umbrella. Переключает предмет штатный скрипт, а этот автоматически подстраивает для него порог HP под урон вокруг. Спасибо expmyhead (по гофру) за выложенный скрипт, я его взял за основу и доработал. Если будут баги и косяки, давайте фидбек, буду чинить.</p>
+<h4>Что доработано относительно базового скрипта</h4><ul>
+<li><strong>Сапог Sabatons of Mordiggian:</strong> оригинал про него не знал, терял плашку и сбивался после апгрейда. Здесь автопорог и HUD работают и на Armlet, и на Sabatons с плавным переходом при сборке.</li>
+<li><strong>Точнее расчет:</strong> учитывает периодический урон (яды, горение, копья), бонусы с атак, уже вылетевшие снаряды героев и башен (даже рядом с крипами), защиту к моменту попадания и фазы восстановления HP. Реагирует сразу при вылете снаряда или резкой потере HP.</li>
+<li><strong>Защита ручного порога и границы:</strong> если сам сдвинул порог, скрипт уступает управление и не перебивает твое число. Есть режимы границ (350-500 HP по умолчанию) и память недавних пиков.</li>
+<li><strong>Новый HUD и автообновление:</strong> мини-плашка, 4 раскладки, 5 тем + свои цвета, полоса урона, таймлайн и запись 2 секунд до смерти в лог. Скачать один раз, дальше обновится сам в игре.</li></ul>
+<p>Меню: Miscellaneous -&gt; In Game -&gt; Armlet Abuse -&gt; Armlet Pro (встроенный Armlet Abuse обязательно включите). При багах включите 2 секунды до смерти или Отладка в лог в шестеренке и приложите debug.log после выхода из Dota 2 до следующего запуска.</p>`,
+ img:'https://s10.iimage.su/s/26/ggv4XGrx7XqZs5w1YCN3oYlMPLO9hthVkgPlML9yG.png'}
+];
+
+/* === РЕНДЕР КАРТОЧЕК === */
+const grid=document.getElementById('worksGrid');
+WORKS.forEach(w=>{
+ const d=document.createElement('div');
+ d.className='detail-item work-card';
+ d.dataset.key=w.key; d.dataset.tags=w.tags;
+ d.innerHTML=`<div class="label">${w.label}</div><div class="value">${w.val}</div>`;
+ grid.appendChild(d);
+});
+
+/* === ОБЩИЕ ФУНКЦИИ === */
+const panels=document.querySelectorAll('.panel');
+const menu=document.getElementById('menu');
+const homeBtn=document.getElementById('homeBtn');
+const toast=document.getElementById('toast');
+const copyField=document.getElementById('copyField');
+const worksList=document.getElementById('worksList');
+const articleView=document.getElementById('articleView');
+let toastTimeout;
+
+function showPanel(id){
+ panels.forEach(p=>p.classList.toggle('hidden',p.id!==id));
+ if(id==='works')showWorksList();
+ if(id==='order'){orderIntro.classList.remove('hidden');orderFormLayer.classList.add('hidden');orderScroll.scrollTop=0;}
+}
+function updateMenuState(active){
+ const isHome=active==='home';
+ menu.style.opacity=isHome?'1':'0';
+ menu.style.pointerEvents=isHome?'auto':'none';
+ menu.style.transform=isHome?'translateX(0)':'translateX(40px)';
+ homeBtn.classList.toggle('show',!isHome);
+}
+function showToast(t='Скопировано'){
+ toast.textContent=t;toast.classList.add('show');
+ clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>toast.classList.remove('show'),1500);
+}
+function fallbackCopy(t){copyField.value=t;copyField.select();copyField.setSelectionRange(0,t.length);try{document.execCommand('copy');return true}catch(e){return false}}
+function copyText(t){
+ if(navigator.clipboard&&window.isSecureContext)
+  navigator.clipboard.writeText(t).then(()=>showToast()).catch(()=>{fallbackCopy(t);showToast()});
+ else{fallbackCopy(t);showToast()}
+}
+
+/* === РАБОТЫ / СТАТЬИ === */
+function showWorksList(){
+ worksList.classList.remove('hidden');
+ articleView.classList.add('hidden');
+ articleView.innerHTML='';
+}
+function showArticle(key){
+ const i=WORKS.findIndex(w=>w.key===key); if(i<0)return;
+ const w=WORKS[i];
+ const prev=WORKS[(i-1+WORKS.length)%WORKS.length];
+ const next=WORKS[(i+1)%WORKS.length];
+ articleView.innerHTML=`
+ <div class="article">
+  <div class="article-header">
+   <h3 class="article-title copy-title">${w.val.replace(/^[^\s]+\s/,'')}</h3>
+   <a href="#" class="back-btn">← Назад к работам</a>
+  </div>
+  <div class="article-body">
+   <div class="article-text">${w.text}</div>
+   <div class="article-image draggable-image">
+    <img src="${w.img}" alt="${w.val}">
+    ${w.caption?`<div class="image-caption">${w.caption}</div>`:''}
+   </div>
+  </div>
+  <div class="article-nav">
+   <button data-key="${prev.key}">← Предыдущая</button>
+   <button data-key="${next.key}">Следующая →</button>
+  </div>
+ </div>`;
+ worksList.classList.add('hidden');
+ articleView.classList.remove('hidden');
+
+ articleView.querySelector('.back-btn').onclick=e=>{e.preventDefault();showWorksList()};
+ articleView.querySelectorAll('.article-nav button').forEach(b=>b.onclick=()=>showArticle(b.dataset.key));
+ articleView.querySelector('.copy-title').onclick=()=>copyText(w.val.replace(/^[^\s]+\s/,''));
+ initDraggable(articleView.querySelector('.draggable-image'));
+}
+
+/* === ЛАЙТБОКС + DRAG === */
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightboxImg');
+function closeLightbox(){lightbox.classList.remove('show')}
+lightbox.onclick=e=>{if(e.target===lightbox||e.target.id==='lightboxClose')closeLightbox()};
+lightboxImg.onclick=e=>e.stopPropagation();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+
+function initDraggable(el){
+ let down=false,sx,sy,cx=0,cy=0,moved=false;
+ el.addEventListener('pointerdown',e=>{down=true;moved=false;el.classList.add('dragging');sx=e.clientX-cx;sy=e.clientY-cy;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{
+  if(!down)return;
+  const nx=e.clientX-sx,ny=e.clientY-sy;
+  if(Math.abs(nx-cx)>5||Math.abs(ny-cy)>5)moved=true;
+  cx=nx;cy=ny;el.style.transform=`translate(${cx}px,${cy}px)`;
+ });
+ el.addEventListener('pointerup',e=>{
+  if(!down)return;down=false;el.classList.remove('dragging');el.releasePointerCapture(e.pointerId);
+  if(!moved){const img=el.querySelector('img');if(img){lightboxImg.src=img.src;lightboxImg.alt=img.alt;lightbox.classList.add('show')}}
+ });
+ el.addEventListener('pointercancel',()=>{down=false;el.classList.remove('dragging')});
+}
+
+/* === RAMPAGE (5 кликов по аватарке) + ЗВУК === */
+const avatarTrigger=document.getElementById('avatarTrigger');
+const rampageOverlay=document.getElementById('rampageOverlay');
+let clickCount=0,clickTimer=null,rampageTimer=null;
+
+/* Синтез звука ремпейджа через Web Audio API */
+function playRampageSound(){
+ try{
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtx) return;
+  const ctx = new AudioCtx();
+
+  // Хор/голос — низкий гул
+  const master = ctx.createGain();
+  master.gain.value = 0.35;
+  master.connect(ctx.destination);
+
+  // Вступление — короткий удар
+  const thump = ctx.createOscillator();
+  const thumpGain = ctx.createGain();
+  thump.type = 'sine';
+  thump.frequency.setValueAtTime(90, ctx.currentTime);
+  thump.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.4);
+  thumpGain.gain.setValueAtTime(0.6, ctx.currentTime);
+  thumpGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+  thump.connect(thumpGain).connect(master);
+  thump.start();
+  thump.stop(ctx.currentTime + 0.7);
+
+  // Основной рёв — пила + квадрат с дисторшном
+  const roar = ctx.createOscillator();
+  roar.type = 'sawtooth';
+  roar.frequency.setValueAtTime(110, ctx.currentTime + 0.1);
+  roar.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 1.8);
+
+  const roar2 = ctx.createOscillator();
+  roar2.type = 'square';
+  roar2.frequency.setValueAtTime(165, ctx.currentTime + 0.1);
+  roar2.frequency.exponentialRampToValueAtTime(82, ctx.currentTime + 1.8);
+
+  const waveShaper = ctx.createWaveShaper();
+  const curve = new Float32Array(1024);
+  for(let i=0;i<1024;i++){
+    const x = (i/512)-1;
+    curve[i] = Math.tanh(x*4);
+  }
+  waveShaper.curve = curve;
+
+  const roarGain = ctx.createGain();
+  roarGain.gain.setValueAtTime(0.0001, ctx.currentTime + 0.1);
+  roarGain.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 0.25);
+  roarGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.0);
+
+  roar.connect(waveShaper);
+  roar2.connect(waveShaper);
+  waveShaper.connect(roarGain).connect(master);
+
+  roar.start(ctx.currentTime + 0.1); roar.stop(ctx.currentTime + 2.1);
+  roar2.start(ctx.currentTime + 0.1); roar2.stop(ctx.currentTime + 2.1);
+
+  // «Эхо» — второй слой с задержкой
+  const delay = ctx.createDelay();
+  delay.delayTime.value = 0.15;
+  const feedback = ctx.createGain();
+  feedback.gain.value = 0.25;
+  const delayGain = ctx.createGain();
+  delayGain.gain.value = 0.3;
+
+  roarGain.connect(delay);
+  delay.connect(feedback).connect(delay);
+  delay.connect(delayGain).connect(master);
+
+  // «Шум» как ударная волна (белый шум через фильтр)
+  const noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 1.2, ctx.sampleRate);
+  const noiseData = noiseBuffer.getChannelData(0);
+  for(let i=0;i<noiseData.length;i++) noiseData[i] = Math.random()*2-1;
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuffer;
+  const noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = 'lowpass';
+  noiseFilter.frequency.setValueAtTime(1200, ctx.currentTime);
+  noiseFilter.frequency.exponentialRampToValueAtTime(200, ctx.currentTime + 1.2);
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.setValueAtTime(0.25, ctx.currentTime);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.3);
+  noise.connect(noiseFilter).connect(noiseGain).connect(master);
+  noise.start();
+  noise.stop(ctx.currentTime + 1.4);
+
+  // Закрываем контекст через 2.5 сек
+  setTimeout(()=>{ try{ctx.close()}catch(e){} }, 2500);
+ }catch(e){ console.warn('sound error', e); }
+}
+
+avatarTrigger.addEventListener('click',()=>{
+ clickCount++;
+ clearTimeout(clickTimer);
+ clickTimer=setTimeout(()=>clickCount=0,1200);
+ if(clickCount>=5){
+  clickCount=0;
+  rampageOverlay.classList.add('show');
+  playRampageSound();
+  clearTimeout(rampageTimer);
+  rampageTimer=setTimeout(()=>{
+   rampageOverlay.classList.remove('show');
+  },2000); // 2 секунды
+ }
+});
+
+/* === СОБЫТИЯ === */
+document.querySelectorAll('.menu a').forEach(a=>a.onclick=e=>{
+ e.preventDefault();const id=a.dataset.panel;showPanel(id);updateMenuState(id);
+});
+homeBtn.onclick=e=>{e.preventDefault();showPanel('home');updateMenuState('home')};
+grid.addEventListener('click',e=>{
+ const c=e.target.closest('.work-card');if(c)showArticle(c.dataset.key);
+});
+
+/* === СВЯЗЬ === */
+document.querySelectorAll('.social-card').forEach(card=>{
+ card.onclick=e=>{
+  e.preventDefault();
+  const copy=card.dataset.copy,open=card.dataset.open,mail=card.dataset.mail;
+  copyText(copy);
+  if(open)setTimeout(()=>window.open(open,'_blank'),150);
+  if(mail)setTimeout(()=>window.location.href='mailto:'+mail,150);
+ };
+});
+
+/* === ЗАКАЗ === */
+const orderIntro=document.getElementById('orderIntro');
+const orderFormLayer=document.getElementById('orderFormLayer');
+const orderFillBtn=document.getElementById('orderFillBtn');
+const orderBackBtn=document.getElementById('orderBackBtn');
+const orderForm=document.getElementById('orderForm');
+const orderScroll=document.getElementById('orderScroll');
+orderFillBtn.onclick=()=>{orderIntro.classList.add('hidden');orderFormLayer.classList.remove('hidden');orderScroll.scrollTop=0};
+orderBackBtn.onclick=()=>{orderFormLayer.classList.add('hidden');orderIntro.classList.remove('hidden');orderScroll.scrollTop=0};
+orderForm.onsubmit=e=>{
+ e.preventDefault();
+ const g=document.getElementById('orderGame').value.trim();
+ const w=document.getElementById('orderWhat').value.trim();
+ const t=document.getElementById('orderTime').value.trim();
+ const b=document.getElementById('orderBudget').value.trim();
+ const c=document.getElementById('orderContact').value.trim();
+ if(!g||!w){showToast('заполни игру и что надо');return}
+ const msg=`Заявка на работу:\nИгра: ${g}\nЧто надо: ${w}\nВремя: ${t||'не указано'}\nБюджет: ${b||'не указано'}\nКонтакт: ${c||'не указано'}`;
+ copyText(msg);
+ setTimeout(()=>window.open(`https://t.me/increm4te?text=${encodeURIComponent(msg)}`,'_blank'),300);
+};
+
+/* === ЧАСЫ / СТАТИСТИКА / ПОИСК / СТАТУС === */
+setInterval(()=>{
+ const opts={timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false};
+ document.getElementById('tokyoClock').textContent=new Date().toLocaleTimeString('ru-RU',opts);
+},1000);
+document.getElementById('tokyoClock').textContent=new Date().toLocaleTimeString('ru-RU',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+
+(function stats(){
+ let s=0,c=0,e=0;
+ document.querySelectorAll('#worksGrid .work-card').forEach(card=>{
+  const t=(card.dataset.tags||'').toLowerCase();
+  if(t.includes('скрипт'))s++;if(t.includes('чит'))c++;if(t.includes('эксплойт'))e++;
+ });
+ document.getElementById('statScripts').textContent=s;
+ document.getElementById('statCheats').textContent=c;
+ document.getElementById('statExploits').textContent=e;
+})();
+
+document.getElementById('workSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase().trim();
+ document.querySelectorAll('#worksGrid .work-card').forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(q)?'':'none';
+ });
+});
+
+function updateLiveStatus(){
+ const h=new Date().getHours();
+ let s=h<6?'ночью пишу код':h<12?'утром играю':h<18?'днём играю':'вечером пишу код';
+ const r=Math.random();
+ if(r<.2)s='пишу код';else if(r<.3)s='на стриме';else if(r<.35)s='сплю';
+ document.getElementById('liveStatus').textContent=s;
+}
+updateLiveStatus();setInterval(updateLiveStatus,60000);
+
+/* === НАВЕРХ === */
+const scrollTopBtn=document.getElementById('scrollTopBtn');
+window.addEventListener('scroll',()=>scrollTopBtn.classList.toggle('show',window.scrollY>150));
+scrollTopBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+</script>
+</body>
+</html>
